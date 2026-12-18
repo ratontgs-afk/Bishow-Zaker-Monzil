@@ -134,8 +134,22 @@
         .modal-btn { padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: 'Hind Siliguri', sans-serif; margin: 5px; }
         .btn-save { background-color: #10b981; color: white; }
         .btn-cancel { background-color: #ef4444; color: white; }
-        #qr-reader { width: 100%; max-width: 300px; margin: 0 auto 20px; border-radius: 8px; overflow: hidden; }
-        #qr-reader video { border-radius: 8px; width: 100% !important; height: auto !important; }
+        #qr-reader { width: 100%; max-width: 340px; margin: 0 auto 15px; border-radius: 8px; overflow: hidden; border: 2px solid #e2e8f0; }
+        #qr-reader video { border-radius: 6px; width: 100% !important; height: auto !important; }
+        #scannerStatus { font-size: 14px; font-weight: 600; color: #475569; margin-bottom: 10px; text-align: center; }
+        #scannerControls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+        #zoomControl { margin-bottom: 10px; }
+        #zoomSlider { width: 100%; accent-color: #0ea5e9; }
+        .torch-on { background-color: #f97316 !important; }
+        #quickSacrificeBox { margin-bottom: 15px; }
+        .quick-msg { padding: 12px 15px; border-radius: 8px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-align: left; }
+        .quick-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .quick-warn { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+        .quick-info { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+        .quick-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .due-filter-active { background-color: #ef4444 !important; }
+        .btn-receipt { background: #6366f1; color: #fff; }
+        .btn-whatsapp { background: #25d366; color: #fff; }
 
         .user-list-item { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; }
         .role-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
@@ -164,17 +178,16 @@
             .main-stats-grid { grid-template-columns: repeat(2, 1fr); }
             .expense-form-row .form-group { min-width: 100%; }
             .content-area { padding: 15px; }
-            .topbar { padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
-            .user-info-top { gap: 8px; }
+            .topbar { padding: 10px 15px; }
+            .user-info-top { gap: 10px; }
             .logout-btn { padding: 6px 10px; font-size: 12px; }
-            .sync-badge { font-size: 10px; padding: 5px 8px; }
-            /* আগে এখানে #loggedUserDisplay { display: none; } ছিল, আমি সরিয়ে দিয়েছি যাতে মোবাইলেও দেখায় */
-            #loggedUserDisplay { font-size: 12px; } 
+            .sync-badge { font-size: 11px; padding: 6px 10px; }
+            #loggedUserDisplay { display: none; } 
         }
 
         @media print {
             body { display: block; overflow: visible; height: auto; }
-            .sidebar, .topbar, .header-section, .tabs, .modal, .form-actions, .form-container, .expense-form-row, .logout-btn, .sync-badge, .sidebar-backdrop { display: none !important; }
+            .sidebar, .topbar, .header-section, .tabs, .modal, .form-actions, .form-container, .expense-form-row, .logout-btn, .sync-badge, .sidebar-backdrop, #quickSacrificeBox, .write-only, .btn-action { display: none !important; }
             .main-content { overflow: visible; height: auto; }
             .content-area { padding: 0; }
             .table-container { box-shadow: none; border: none; padding: 5px; }
@@ -195,7 +208,7 @@
             <h2 id="loginCompanyName">বিশ্ব জাকের মঞ্জীল</h2>
             <p>একাউন্টে লগইন করুন</p>
             <input type="text" id="login_username" placeholder="ইউজারনেম" onkeypress="handleLoginKeyPress(event)">
-            <input type="password" id="login_password" placeholder="পাসওয়ার্ড" onkeypress="handleLoginKeyPress(event)">
+            <input type="password" id="login_password" placeholder="পাসওয়ার্ড" onkeypress="handleLoginKeyPress(event)">
             <button onclick="login()">লগইন করুন</button>
         </div>
     </div>
@@ -215,7 +228,7 @@
                 <a href="#" class="menu-item write-only" onclick="showPage('add-animal', this)"><span class="menu-icon">➕</span> নতুন যোগ করুন</a>
                 <a href="#" class="menu-item" onclick="showPage('animals', this)"><span class="menu-icon">🐄</span> পশুর তালিকা</a>
                 <a href="#" class="menu-item" onclick="showPage('sacrificed', this)"><span class="menu-icon">🩸</span> কোরবানি কৃত পশু</a>
-                <a href="#" class="menu-item" onclick="showPage('sales', this)"><span class="menu-icon">🛒</span> বিক্রয়</a>
+                <a href="#" class="menu-item" onclick="showPage('sales', this)"><span class="menu-icon">🛒</span> বিক্রয়</a>
                 <a href="#" class="menu-item" onclick="showPage('accounts', this)"><span class="menu-icon">💰</span> হিসাব-নিকাশ</a>
                 <a href="#" class="menu-item admin-only" id="menu-expenses" onclick="showPage('expenses', this)" style="display:none;"><span class="menu-icon">🧾</span> খরচের হিসাব</a>
                 <a href="#" class="menu-item admin-only" onclick="showPage('settings', this)"><span class="menu-icon">⚙️</span> সেটিংস</a>
@@ -261,8 +274,8 @@
                                     <label>ধরন (Breed)</label>
                                     <select id="cow_type" required>
                                         <option value="" disabled selected>-- ধরন নির্বাচন করুন --</option>
-                                        <option value="ফ্রিজিয়ান ক্রস">ফ্রিজিয়ান ক্রস</option>
-                                        <option value="সাহিওয়াল">সাহিওয়াল</option>
+                                        <option value="ফ্রিজিয়ান ক্রস">ফ্রিজিয়ান ক্রস</option>
+                                        <option value="সাহিওয়াল">সাহিওয়াল</option>
                                         <option value="দেশি">দেশি</option>
                                         <option value="হাই-ক্রস">হাই-ক্রস</option>
                                         <option value="অন্যান্য">অন্যান্য</option>
@@ -282,12 +295,12 @@
                                 <div class="form-group">
                                     <label>ক্যাটাগরি</label>
                                     <select id="cow_category" required>
-                                        <option value="large">বড় গরু</option>
+                                        <option value="large">বড় গরু</option>
                                         <option value="medium">মাঝারি গরু</option>
                                         <option value="small">ছোট/বাছুর</option>
                                         <option value="buffalo">মহিষ</option>
                                         <option value="camel">উট</option>
-                                        <option value="gayal">গয়াল</option>
+                                        <option value="gayal">গয়াল</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
@@ -311,7 +324,7 @@
                             </div>
                             <div class="form-actions">
                                 <button type="reset" class="btn btn-delete" style="background-color: #94a3b8; margin-right: 10px;">রিসেট</button>
-                                <button type="submit" class="btn btn-add">সেভ করে তালিকায় যুক্ত করুন</button>
+                                <button type="submit" class="btn btn-add">সেভ করে তালিকায় যুক্ত করুন</button>
                             </div>
                         </form>
                     </div>
@@ -324,16 +337,17 @@
                                 <input type="text" id="searchInput" class="search-input" placeholder="বারকোড বা ইউজার নাম লিখে খুঁজুন..." onkeyup="searchCows()" style="border-radius: 8px 0 0 8px;">
                                 <button type="button" class="btn btn-scan" onclick="startScanner('searchInput')" style="border-radius: 0 8px 8px 0;">📷</button>
                             </div>
+                            <button class="btn btn-print" onclick="exportCowsCSV()">⬇️ এক্সেল</button>
                             <button class="btn btn-print" onclick="printTable()">🖨️ প্রিন্ট</button>
                         </div>
                         <div class="tabs">
                             <button class="tab-btn active" onclick="filterCows(this, 'all')">সকল পশু</button>
-                            <button class="tab-btn" onclick="filterCows(this, 'large')">বড় গরু</button>
+                            <button class="tab-btn" onclick="filterCows(this, 'large')">বড় গরু</button>
                             <button class="tab-btn" onclick="filterCows(this, 'medium')">মাঝারি গরু</button>
                             <button class="tab-btn" onclick="filterCows(this, 'small')">ছোট/বাছুর</button>
                             <button class="tab-btn" onclick="filterCows(this, 'buffalo')">মহিষ</button>
                             <button class="tab-btn" onclick="filterCows(this, 'camel')">উট</button>
-                            <button class="tab-btn" onclick="filterCows(this, 'gayal')">গয়াল</button>
+                            <button class="tab-btn" onclick="filterCows(this, 'gayal')">গয়াল</button>
                         </div>
                         <div class="table-responsive">
                             <table id="cowTable">
@@ -341,7 +355,7 @@
                                 <tbody id="cowData"></tbody>
                             </table>
                         </div>
-                        <div id="noData" class="no-data">কোনো তথ্য পাওয়া যায়নি!</div>
+                        <div id="noData" class="no-data">কোনো তথ্য পাওয়া যায়নি!</div>
                     </div>
                 </div>
 
@@ -349,56 +363,70 @@
                     <div class="table-container">
                         <div class="header-section">
                             <div class="input-group" style="max-width: 500px; flex: 1;">
-                                <input type="text" id="searchSacrificedInput" class="search-input" placeholder="বারকোড স্ক্যান করুন..." onkeyup="searchSacrificedCows()" style="border-radius: 8px 0 0 8px;">
+                                <input type="text" id="searchSacrificedInput" class="search-input" placeholder="বারকোড স্ক্যান / ইউনিক নাম্বার লিখুন..." onkeyup="searchSacrificedCows()" style="border-radius: 8px 0 0 8px;">
                                 <button type="button" class="btn btn-scan" onclick="startScanner('searchSacrificedInput')" style="border-radius: 0 8px 8px 0;">📷</button>
                             </div>
                             <button class="btn btn-print" onclick="printTable()">🖨️ প্রিন্ট</button>
                         </div>
-                        <h3 style="margin-top:0; margin-bottom:20px; text-align:center;">কোরবানি সম্পন্ন হওয়া পশুর তালিকা</h3>
+                        <div id="quickSacrificeBox" style="display:none;"></div>
+                        <h3 style="margin-top:0; margin-bottom:20px; text-align:center;">কোরবানি সম্পন্ন হওয়া পশুর তালিকা</h3>
                         <div class="table-responsive">
                             <table id="sacrificedTable">
-                                <thead><tr><th>ক্রমিক</th><th>ইউনিক নাম্বার</th><th>ধরন</th><th>রঙ</th><th>ক্যাটাগরি</th><th>ওজন</th><th>মূল্য</th><th>তথ্য</th><th>যুক্ত করেছেন</th></tr></thead>
+                                <thead><tr><th>ক্রমিক</th><th>ইউনিক নাম্বার</th><th>ধরন</th><th>রঙ</th><th>ক্যাটাগরি</th><th>ওজন</th><th>মূল্য</th><th>তথ্য</th><th>যুক্ত করেছেন</th><th class="write-only">অ্যাকশন</th></tr></thead>
                                 <tbody id="sacrificedData"></tbody>
                             </table>
                         </div>
-                        <div id="noSacrificedData" class="no-data">এখনও কোনো পশুর কোরবানি সম্পন্ন হয়নি!</div>
+                        <div id="noSacrificedData" class="no-data">এখনও কোনো পশুর কোরবানি সম্পন্ন হয়নি!</div>
                     </div>
                 </div>
 
                 <div id="sales-page" class="page-section">
                     <div class="main-stats-grid" id="salesCardsGrid"></div>
                     <div class="table-container write-only">
-                        <h3 style="margin-top:0; margin-bottom:20px;">নতুন বিক্রয় যোগ করুন</h3>
+                        <h3 style="margin-top:0; margin-bottom:20px;">নতুন বিক্রয় যোগ করুন</h3>
                         <form id="addSaleForm" onsubmit="handleAddSale(event)">
                             <div class="expense-form-row">
                                 <div class="form-group" style="min-width: 220px;">
                                     <label>পশু নির্বাচন (বারকোড)</label>
                                     <div class="input-group">
-                                        <input type="text" id="sale_cow" placeholder="স্ক্যান করুন" required>
+                                        <input type="text" id="sale_cow" placeholder="স্ক্যান করুন বা নাম্বার লিখুন" oninput="lookupSaleAnimal()" required>
                                         <button type="button" class="btn btn-scan" onclick="startScanner('sale_cow')">📷</button>
                                     </div>
                                 </div>
                                 <div class="form-group" style="flex: 1;"><label>ক্রেতার নাম</label><input type="text" id="sale_buyer" placeholder="ক্রেতার নাম" required></div>
                                 <div class="form-group" style="flex: 1;"><label>মোবাইল নম্বর</label><input type="text" id="sale_phone" placeholder="মোবাইল"></div>
-                                <div class="form-group" style="min-width: 140px;"><label>বিক্রয় মূল্য</label><input type="number" id="sale_price" placeholder="মূল্য" required></div>
-                                <div class="form-group" style="min-width: 120px;"><label>জমা</label><input type="number" id="sale_paid" placeholder="জমা" required></div>
-                                <button type="submit" class="btn btn-add">+ বিক্রয় যোগ</button>
+                                <div class="form-group" style="flex: 1;"><label>ঠিকানা</label><input type="text" id="sale_address" placeholder="ক্রেতার ঠিকানা"></div>
+                                <div class="form-group" style="flex: 1;"><label>কে বিক্রয় করেছে</label><select id="sale_seller" required><option value="">-- বিক্রয়কারী নির্বাচন করুন --</option></select></div>
+                                <div class="form-group" style="min-width: 140px;"><label>বিক্রয় মূল্য</label><input type="number" id="sale_price" placeholder="মূল্য" required></div>
+                                <div class="form-group" style="min-width: 160px;"><label>জমা</label><div class="input-group"><input type="number" id="sale_paid" placeholder="জমা" required><button type="button" class="btn-action btn-lock" onclick="fillFullPaid()" title="পুরো মূল্য পরিশোধ হিসেবে বসান" style="padding:10px 14px; margin:0; white-space:nowrap;">পুরো</button></div></div>
+                                <button type="submit" class="btn btn-add">+ বিক্রয় যোগ</button>
                             </div>
+                            <div id="saleAnimalLookup" style="display:none;"></div>
                         </form>
                     </div>
                     <div class="table-container">
                         <div class="header-section">
-                            <h3 style="margin:0;">বিক্রয়ের তালিকা</h3>
+                            <h3 style="margin:0;">বিক্রয়ের তালিকা</h3>
+                            <input type="text" id="searchSalesInput" class="search-input" placeholder="মোবাইল / নাম / পশুর নাম্বার খুঁজুন... (শুধু বাকি দেখতে: বাকি)" oninput="searchSales()" style="max-width: 400px; flex: 1; min-width: 240px; border-radius: 8px;">
+                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                <button type="button" class="btn-action btn-lock" onclick="setSalesDateToday()" title="আজকের বিক্রয় দেখুন" style="margin:0; padding:10px 12px; white-space:nowrap;">📅 আজ</button>
+                                <input type="date" id="salesDateFilter" onchange="renderSalesTable()" title="যেকোনো তারিখের বিক্রয়" style="padding:9px 10px; border:2px solid #e2e8f0; border-radius:8px; font-family:'Hind Siliguri',sans-serif; font-size:14px; color:#334155;">
+                                <button type="button" class="btn-action btn-lock" onclick="clearSalesDate()" title="সব বিক্রয় দেখুন" style="margin:0; padding:10px 12px; white-space:nowrap;">সব</button>
+                            </div>
+                            <button type="button" class="btn-action btn-whatsapp" onclick="openDueReminders()" title="বাকি আছে এমন ক্রেতাদের WhatsApp রিমাইন্ডার" style="margin:0; padding:10px 12px; white-space:nowrap;">📱 বাকির রিমাইন্ডার</button>
+                            <button class="btn btn-print" onclick="exportSalesCSV()">⬇️ এক্সেল</button>
                             <button class="btn btn-print" onclick="printTable()">🖨️ প্রিন্ট</button>
                         </div>
+                        <div id="dailySummaryCard" style="display:none; margin-bottom:15px;"></div>
+                        <div id="buyerDetailsCard" style="display:none; margin-bottom:15px;"></div>
                         <div class="table-responsive">
                             <table id="saleTable">
-                                <thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>পশু</th><th>ক্রেতার নাম</th><th>মোবাইল</th><th>সম্ভাব্য মূল্য</th><th>বিক্রয় মূল্য</th><th>জমা</th><th>বাকি</th><th class="write-only">অ্যাকশন</th></tr></thead>
+                                <thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>পশু</th><th>ক্রেতার নাম</th><th>ঠিকানা</th><th>মোবাইল</th><th>বিক্রয়কারী</th><th>সম্ভাব্য মূল্য</th><th>বিক্রয় মূল্য</th><th>জমা</th><th>বাকি</th><th class="write-only">অ্যাকশন</th></tr></thead>
                                 <tbody id="saleData"></tbody>
                                 <tfoot id="saleFooter" style="background-color: #f1f5f9; font-weight: bold; color: #0c4a6e;"></tfoot>
                             </table>
                         </div>
-                        <div id="noSaleData" class="no-data">এখনও কোনো বিক্রয় যোগ করা হয়নি!</div>
+                        <div id="noSaleData" class="no-data">এখনও কোনো বিক্রয় যোগ করা হয়নি!</div>
                     </div>
                 </div>
 
@@ -415,7 +443,7 @@
                                 <div class="form-group" style="flex:1; min-width:150px;">
                                     <label>খরচের ধরন</label>
                                     <select id="exp_type" required>
-                                        <option value="পশু ক্রয়">পশু ক্রয়</option>
+                                        <option value="পশু ক্রয়">পশু ক্রয়</option>
                                         <option value="খাদ্য/তৃণ">খাদ্য/তৃণ</option>
                                         <option value="চিকিৎসা">চিকিৎসা</option>
                                         <option value="শ্রমিক/মজুরি">শ্রমিক/মজুরি</option>
@@ -437,6 +465,7 @@
                     <div class="table-container">
                         <div class="header-section">
                             <h3 style="margin:0;">খরচের তালিকা</h3>
+                            <button class="btn btn-print" onclick="exportExpensesCSV()">⬇️ এক্সেল</button>
                             <button class="btn btn-print" onclick="printTable()">🖨️ প্রিন্ট</button>
                         </div>
                         <div class="table-responsive">
@@ -446,7 +475,7 @@
                                 <tfoot id="expenseFooter" style="background-color: #f1f5f9; font-weight: bold; color: #0c4a6e;"></tfoot>
                             </table>
                         </div>
-                        <div id="noExpenseData" class="no-data">কোনো খরচের তথ্য যোগ করা হয়নি!</div>
+                        <div id="noExpenseData" class="no-data">কোনো খরচের তথ্য যোগ করা হয়নি!</div>
                     </div>
                 </div>
 
@@ -474,21 +503,21 @@
                             </div>
                         </div>
 
-                        <!-- পাসওয়ার্ড প্রটেক্টেড এডমিন টুলস সেকশন -->
+                        <!-- পাসওয়ার্ড প্রটেক্টেড এডমিন টুলস সেকশন -->
                         <div style="margin-top:30px; border-top: 2px solid #e2e8f0; padding-top:20px;">
-                            <h3>🛡️ এডমিন টুলস (পাসওয়ার্ড প্রটেক্টেড)</h3>
+                            <h3>🛡️ এডমিন টুলস (পাসওয়ার্ড প্রটেক্টেড)</h3>
                             
                             <div id="adminToolsLocked" style="text-align:center; padding: 20px; background: #f1f5f9; border-radius: 8px; margin-top: 10px;">
-                                <p style="margin-bottom: 15px;">🔒 পাসওয়ার্ড, ইউজার ও ডাটা ম্যানেজমেন্ট লক করা আছে।</p>
+                                <p style="margin-bottom: 15px;">🔒 পাসওয়ার্ড, ইউজার ও ডাটা ম্যানেজমেন্ট লক করা আছে।</p>
                                 <button type="button" class="btn btn-lock" onclick="unlockAdminTools()">🔒 আনলক করুন</button>
                             </div>
 
                             <div id="adminToolsSection" style="display:none;">
                                 <div style="margin-top:20px; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px;">
-                                    <h4>🔑 এডমিন পাসওয়ার্ড পরিবর্তন</h4>
+                                    <h4>🔑 এডমিন পাসওয়ার্ড পরিবর্তন</h4>
                                     <form onsubmit="changeAdminPassword(event)" style="display:flex; gap:10px; margin-top:15px; margin-bottom:20px; flex-wrap:wrap;">
-                                        <input type="password" id="cur_pass" placeholder="বর্তমান পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
-                                        <input type="password" id="new_pass" placeholder="নতুন পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
+                                        <input type="password" id="cur_pass" placeholder="বর্তমান পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
+                                        <input type="password" id="new_pass" placeholder="নতুন পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
                                         <button type="submit" class="btn btn-save">আপডেট করুন</button>
                                     </form>
                                 </div>
@@ -497,7 +526,7 @@
                                     <h4>👤 ইউজার ম্যানেজমেন্ট</h4>
                                     <form onsubmit="addNewUser(event)" style="display:flex; gap:10px; margin-top:15px; margin-bottom:20px; flex-wrap:wrap;">
                                         <input type="text" id="new_username" placeholder="নতুন ইউজারনেম" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
-                                        <input type="password" id="new_password" placeholder="পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
+                                        <input type="password" id="new_password" placeholder="পাসওয়ার্ড" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
                                         <select id="new_role" style="flex:1; min-width: 120px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;">
                                             <option value="full">Full (সম্পূর্ণ অ্যাক্সেস)</option>
                                             <option value="write">Write (এডিট করতে পারবে)</option>
@@ -508,10 +537,19 @@
                                     <div id="userListContainer"></div>
                                 </div>
 
+                                <div style="margin-top:20px; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px;">
+                                    <h4>🏷️ বিক্রয়কারী তালিকা (বিক্রয় ফর্মের "কে বিক্রয় করেছে" ড্রপডাউন)</h4>
+                                    <form onsubmit="addSeller(event)" style="display:flex; gap:10px; margin-top:15px; margin-bottom:15px; flex-wrap:wrap;">
+                                        <input type="text" id="new_seller_name" placeholder="নতুন বিক্রয়কারীর নাম" style="flex:1; min-width: 150px; padding:10px; border:2px solid #e2e8f0; border-radius:8px;" required>
+                                        <button type="submit" class="btn btn-add">+ বিক্রয়কারী যোগ</button>
+                                    </form>
+                                    <div id="sellerListContainer"></div>
+                                </div>
+
                                 <!-- ডাটা ম্যানেজমেন্ট (ব্যাকআপ ও রিসেট) সেকশন -->
                                 <div style="margin-top:20px; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; background: #fff1f2;">
                                     <h4>💾 ডাটা ম্যানেজমেন্ট (ব্যাকআপ ও রিসেট)</h4>
-                                    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">সতর্কতার জন্য নিয়মিত ব্যাকআপ নিন। রিসেট করলে সকল ডাটা মুছে যাবে।</p>
+                                    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">সতর্কতার জন্য নিয়মিত ব্যাকআপ নিন। রিসেট করলে সকল ডাটা মুছে যাবে।</p>
                                     <div style="display:flex; gap: 10px; flex-wrap:wrap;">
                                         <button type="button" class="btn btn-print" onclick="backupData()">📥 ব্যাকআপ ডাউনলোড করুন</button>
                                         <input type="file" id="restoreFileInput" accept=".json" onchange="restoreData(event)" style="display:none;">
@@ -531,24 +569,55 @@
     <div id="passwordModal" class="modal">
         <div class="modal-content" style="max-width: 400px;">
             <h3>🔒 এডমিন ভেরিফিকেশন</h3>
-            <p style="margin-bottom: 20px; font-size: 14px; color: #64748b;">এই অংশটি পরিবর্তন করতে এডমিন পাসওয়ার্ড দিন।</p>
-            <input type="password" id="verify_password" placeholder="এডমিন পাসওয়ার্ড">
+            <p style="margin-bottom: 20px; font-size: 14px; color: #64748b;">এই অংশটি পরিবর্তন করতে এডমিন পাসওয়ার্ড দিন।</p>
+            <input type="password" id="verify_password" placeholder="এডমিন পাসওয়ার্ড">
             <button class="modal-btn btn-save" onclick="verifyAdmin()">ভেরিফাই করুন</button>
             <button class="modal-btn btn-cancel" onclick="closePasswordModal()">বাতিল</button>
         </div>
     </div>
 
     <div id="scannerModal" class="modal">
-        <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-content" style="max-width: 420px;">
             <h3>📷 বারকোড স্ক্যান করুন</h3>
+            <div id="scannerStatus">ক্যামেরা চালু হচ্ছে...</div>
             <div id="qr-reader"></div>
-            <button class="modal-btn btn-cancel" onclick="stopScanner()">বাতিল করুন</button>
+            <div id="scannerControls">
+                <button type="button" class="btn-action btn-lock" id="torchBtn" onclick="toggleTorch()" style="display:none;">🔦 টর্চ</button>
+                <button type="button" class="btn-action btn-lock" id="switchCamBtn" onclick="switchCamera()" style="display:none;">🔄 ক্যামেরা</button>
+                <button type="button" class="btn-action btn-lock" onclick="manualEntry()">⌨️ হাতে লিখুন</button>
+                <button type="button" class="btn-action btn-delete" onclick="stopScanner()">✖ বন্ধ করুন</button>
+            </div>
+            <div id="zoomControl" style="display:none;">
+                <input type="range" id="zoomSlider" min="1" max="5" step="0.1" value="1" oninput="applyZoom(this.value)">
+            </div>
+            <div id="scannerRetry" style="display:none;">
+                <button type="button" class="modal-btn btn-save" onclick="retryScanner()">🔄 আবার চেষ্টা করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dueReminderModal" class="modal">
+        <div class="modal-content" style="max-width: 520px;">
+            <h3>📱 বাকির রিমাইন্ডার পাঠান</h3>
+            <div id="dueReminderList" style="max-height: 50vh; overflow-y: auto; text-align: left;"></div>
+            <button class="modal-btn btn-save" onclick="copyAllDueReminders()">📋 সব বাকির তালিকা কপি</button>
+            <button class="modal-btn btn-cancel" onclick="closeDueReminders()">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <div id="dueModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h3>💰 জমা আপডেট করুন</h3>
+            <div id="dueModalInfo" style="font-size:14px; color:#475569; margin-bottom:15px; line-height:1.8; text-align:left;"></div>
+            <input type="number" id="due_amount" placeholder="নতুন জমার পরিমাণ (টাকা)" onkeypress="handleDueModalKey(event)">
+            <button class="modal-btn btn-save" onclick="saveDuePayment()">জমা যোগ করুন</button>
+            <button class="modal-btn btn-cancel" onclick="closeDueModal()">বাতিল</button>
         </div>
     </div>
 
 <script>
     // =======================================================================
-    // এখানে আপনার Google Sheets Web App URL টি স্থায়ীভাবে বসিয়ে দিন
+    // এখানে আপনার Google Sheets Web App URL টি স্থায়ীভাবে বসিয়ে দিন
     // YOUR_GOOGLE_SHEET_URL_HERE লেখাটি মুছে আপনার URL বসান (একদম শেষে /exec থাকবে)
     // =======================================================================
     let SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUrDLmisE-mMfo8umqvJNGl_KBOj_K0YCfHFw0qzV-oePPu2R4MAAWMxh4xkTm_wU/exec';
@@ -565,7 +634,32 @@
     let currentCategory = 'all';
     let currentSearchText = '';
     let currentSacrificedSearchText = '';
-    let html5QrCode;
+    let currentSaleSearchText = '';
+    let dueSaleId = null;
+    let sellers = [];
+    let html5QrCode = null;
+    let scannerTargetId = null;
+    let isScannerStarting = false;
+    let isScannerRunning = false;
+    let stopRequested = false;
+    let torchOn = false;
+    let availableCameras = [];
+    let currentCameraId = null;
+    let lastScanText = '';
+    let lastScanTime = 0;
+    const SCANNER_FORMATS = (typeof Html5QrcodeSupportedFormats !== 'undefined') ? [
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.CODE_93,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E,
+        Html5QrcodeSupportedFormats.ITF,
+        Html5QrcodeSupportedFormats.CODABAR,
+        Html5QrcodeSupportedFormats.DATA_MATRIX
+    ] : undefined;
 
     function updateSyncStatus(status) {
         const indicator = document.getElementById('syncIndicator');
@@ -581,7 +675,7 @@
         indicator.innerHTML = `${icon} ${text}`;
     }
 
-    function saveLocal() { localStorage.setItem('qurbaniAppData', JSON.stringify({ cows, sacrificedCows, sales, users, expenses })); }
+    function saveLocal() { localStorage.setItem('qurbaniAppData', JSON.stringify({ cows, sacrificedCows, sales, users, sellers, expenses })); }
 
     async function loadData() {
         let localData = localStorage.getItem('qurbaniAppData');
@@ -602,6 +696,13 @@
                     users.unshift({ username: 'admin', password: '1234', role: 'full' });
                 }
             } else { users = [{ username: 'admin', password: '1234', role: 'full' }]; }
+
+            if (!Array.isArray(data.sellers)) {
+                const names = new Set();
+                users.forEach(u => { if (u.username) names.add(u.username); });
+                sales.forEach(s => { if (s.seller) names.add(s.seller); });
+                sellers = Array.from(names);
+            } else { sellers = data.sellers; }
         }
 
         if (!SCRIPT_URL) return; 
@@ -628,6 +729,12 @@
                         users.unshift({ username: 'admin', password: '1234', role: 'full' });
                     }
                 }
+                if (!Array.isArray(data.sellers)) {
+                    const cNames = new Set();
+                    users.forEach(u => { if (u.username) cNames.add(u.username); });
+                    sales.forEach(s => { if (s.seller) cNames.add(s.seller); });
+                    sellers = Array.from(cNames);
+                } else { sellers = data.sellers; }
                 saveLocal();
             }
             updateSyncStatus('synced');
@@ -642,7 +749,7 @@
         
         isSyncing = true;
         updateSyncStatus('syncing');
-        let appData = { cows, sacrificedCows, sales, users, expenses };
+        let appData = { cows, sacrificedCows, sales, users, sellers, expenses };
         try {
             await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(appData) });
             updateSyncStatus('synced');
@@ -679,7 +786,7 @@
             if (user.role === 'user') user.role = 'write';
             if (user.role === 'viewer') user.role = 'read';
             currentUser = user; localStorage.setItem('qurbaniCurrentUser', JSON.stringify(user)); showApp(); 
-        } else { alert("ভুল ইউজারনেম বা পাসওয়ার্ড!"); }
+        } else { alert("ভুল ইউজারনেম বা পাসওয়ার্ড!"); }
     }
     function handleLoginKeyPress(event) { if(event.key === 'Enter') login(); }
     function logout() {
@@ -720,8 +827,9 @@
         if(pass === adminUser.password) {
             document.getElementById('adminToolsSection').style.display = 'block';
             document.getElementById('adminToolsLocked').style.display = 'none';
+            renderSellers();
             closePasswordModal();
-        } else { alert("ভুল পাসওয়ার্ড!"); }
+        } else { alert("ভুল পাসওয়ার্ড!"); }
     }
 
     function changeAdminPassword(event) {
@@ -732,20 +840,20 @@
         if (curPass === adminUser.password) {
             adminUser.password = newPass;
             saveData();
-            alert('এডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+            alert('এডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
             document.getElementById('cur_pass').value = '';
             document.getElementById('new_pass').value = '';
-        } else { alert('বর্তমান পাসওয়ার্ড ভুল হয়েছে!'); }
+        } else { alert('বর্তমান পাসওয়ার্ড ভুল হয়েছে!'); }
     }
 
     function addNewUser(event) {
         event.preventDefault();
         let u = document.getElementById('new_username').value, p = document.getElementById('new_password').value;
         let r = document.getElementById('new_role').value; 
-        if(users.find(x => x.username === u)) { alert("এই ইউজারনেমটি ইতিমধ্যেই রয়েছে!"); return; }
+        if(users.find(x => x.username === u)) { alert("এই ইউজারনেমটি ইতিমধ্যেই রয়েছে!"); return; }
         users.push({ username: u, password: p, role: r });
         document.getElementById('new_username').value = ''; document.getElementById('new_password').value = '';
-        renderUsers(); saveData(); alert("নতুন ইউজার সফলভাবে যুক্ত হয়েছে!");
+        renderUsers(); saveData(); alert("নতুন ইউজার সফলভাবে যুক্ত হয়েছে!");
     }
     function renderUsers() {
         let container = document.getElementById('userListContainer');
@@ -758,23 +866,204 @@
     }
     function deleteUser(username) { users = users.filter(u => u.username !== username); renderUsers(); saveData(); }
 
-    function startScanner(targetInputId) {
-        document.getElementById('scannerModal').style.display = 'flex';
-        html5QrCode = new Html5Qrcode("qr-reader");
-        html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 150 } }, 
-            (decodedText) => {
-                document.getElementById(targetInputId).value = decodedText;
-                stopScanner();
-                if(targetInputId === 'searchInput') searchCows();
-                if(targetInputId === 'searchSacrificedInput') searchSacrificedCows();
-            }, (errorMessage) => { })
-        .catch(err => { alert("ক্যামেরা চালু করা যাচ্ছে না। দয়া করে ব্রাউজারে ক্যামেরার অনুমতি দিন।"); stopScanner(); });
+    // =======================================================================
+    // উন্নত বারকোড স্ক্যানার — দ্রুত ও নির্ভরযোগ্য
+    // - শুধু দরকারি বারকোড ফরম্যাট স্ক্যান হয় (সব ফরম্যাট চেষ্টা করে না) => অনেক দ্রুত
+    // - HD রেজলিউশন (1280x720) => ছোট/ঝাপসা বারকোডও ধরা পড়ে
+    // - নেটিভ BarcodeDetector API সাপোর্ট থাকলে সেটি ব্যবহার হয় (সবচেয়ে দ্রুত)
+    // - টর্চ (ফ্ল্যাশ), জুম, ক্যামেরা পরিবর্তন, বিপ ও ভাইব্রেশন, ম্যানুয়াল এন্ট্রি
+    // - ক্যামেরা চালু ব্যর্থ হলে "আবার চেষ্টা করুন" বাটন; শেষ ব্যবহৃত ক্যামেরা মনে থাকে
+    // =======================================================================
+    function setScannerStatus(text, color) {
+        const el = document.getElementById('scannerStatus');
+        if (el) { el.innerText = text; el.style.color = color || '#475569'; }
     }
+
+    function pickBackCamera(cameras) {
+        if (!cameras || cameras.length === 0) return null;
+        if (cameras.length === 1) return cameras[0].id;
+        const back = cameras.find(c => /back|rear|environment|world/i.test(c.label));
+        if (back) return back.id;
+        return cameras[cameras.length - 1].id;
+    }
+
+    async function startScanner(targetInputId) {
+        if (typeof Html5Qrcode === 'undefined') {
+            alert('স্ক্যানার লাইব্রেরি লোড হয়নি! ইন্টারনেট সংযোগ চেক করে পেজটি রিফ্রেশ করুন।');
+            return;
+        }
+        if (isScannerStarting) return;
+        scannerTargetId = targetInputId;
+        lastScanText = ''; lastScanTime = 0;
+        stopRequested = false;
+        document.getElementById('scannerModal').style.display = 'flex';
+        document.getElementById('scannerRetry').style.display = 'none';
+        if (isScannerRunning) {
+            setScannerStatus('বারকোড ফ্রেমের ভেতরে ধরুন...', '#166534');
+            setupScannerFeatures();
+            return;
+        }
+        openCamera();
+    }
+
+    async function openCamera(preferredId) {
+        if (isScannerStarting || isScannerRunning) return;
+        isScannerStarting = true;
+        setScannerStatus('ক্যামেরা চালু হচ্ছে...', '');
+        document.getElementById('scannerRetry').style.display = 'none';
+        try {
+            if (!html5QrCode) {
+                let instConfig = {
+                    useBarCodeDetectorIfSupported: true,
+                    experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+                    verbose: false
+                };
+                if (SCANNER_FORMATS) instConfig.formatsToSupport = SCANNER_FORMATS;
+                html5QrCode = new Html5Qrcode('qr-reader', instConfig);
+            } else { try { html5QrCode.clear(); } catch (e) {} }
+
+            if (!availableCameras.length) availableCameras = await Html5Qrcode.getCameras();
+            let camId = preferredId || localStorage.getItem('qurbaniPreferredCamera');
+            if (!camId || !availableCameras.some(c => c.id === camId)) camId = pickBackCamera(availableCameras);
+            if (!camId) throw new Error('no-camera-found');
+            currentCameraId = camId;
+
+            const startConfig = {
+                fps: 12,
+                qrbox: (fw, fh) => ({ width: Math.floor(fw * 0.82), height: Math.floor(fh * 0.45) }),
+                videoConstraints: { deviceId: { exact: camId }, width: { ideal: 1280 }, height: { ideal: 720 }, aspectRatio: { ideal: 1.7778 } }
+            };
+            try {
+                await html5QrCode.start({ deviceId: { exact: camId } }, startConfig, handleScanSuccess, () => {});
+            } catch (startErr) {
+                // মনে রাখা ক্যামেরাটি আর নেই হতে পারে — স্বয়ংক্রিয়ভাবে অন্য ক্যামেরা দিয়ে চেষ্টা করো
+                try { html5QrCode.clear(); } catch (e) {}
+                try { localStorage.removeItem('qurbaniPreferredCamera'); } catch (e) {}
+                const fallback = pickBackCamera(availableCameras.filter(c => c.id !== camId)) || pickBackCamera(availableCameras);
+                if (!fallback || fallback === camId) throw startErr;
+                currentCameraId = fallback;
+                startConfig.videoConstraints.deviceId = { exact: fallback };
+                await html5QrCode.start({ deviceId: { exact: fallback } }, startConfig, handleScanSuccess, () => {});
+            }
+
+            isScannerStarting = false;
+            if (stopRequested) { stopRequested = false; await stopCameraOnly(); return; }
+            isScannerRunning = true;
+            try { localStorage.setItem('qurbaniPreferredCamera', currentCameraId); } catch (e) {}
+            setScannerStatus('বারকোড ফ্রেমের ভেতরে ধরুন (১৫-৩০ সেমি দূরে)', '#166534');
+            setupScannerFeatures();
+        } catch (err) {
+            isScannerStarting = false;
+            try { if (html5QrCode) html5QrCode.clear(); } catch (e) {}
+            if (stopRequested) { stopRequested = false; return; }
+            setScannerStatus('ক্যামেরা চালু করা যায়নি! ব্রাউজারে ক্যামেরার অনুমতি দিন।', '#991b1b');
+            document.getElementById('scannerRetry').style.display = 'block';
+        }
+    }
+
+    function handleScanSuccess(decodedText) {
+        const now = Date.now();
+        if (decodedText === lastScanText && (now - lastScanTime) < 2500) return;
+        lastScanText = decodedText; lastScanTime = now;
+        playBeep();
+        if (navigator.vibrate) navigator.vibrate(120);
+        if (scannerTargetId) document.getElementById(scannerTargetId).value = decodedText;
+        stopScanner();
+        if (scannerTargetId === 'searchInput') searchCows();
+        else if (scannerTargetId === 'searchSacrificedInput') searchSacrificedCows(true);
+        else if (scannerTargetId === 'cow_uniqueNo') { const el = document.getElementById('cow_type'); if (el) el.focus(); }
+        else if (scannerTargetId === 'sale_cow') { lookupSaleAnimal(); const el = document.getElementById('sale_buyer'); if (el) el.focus(); }
+    }
+
+    async function stopCameraOnly() {
+        if (!html5QrCode) return;
+        if (isScannerRunning) {
+            try { await html5QrCode.stop(); } catch (e) {}
+            try { html5QrCode.clear(); } catch (e) {}
+            isScannerRunning = false;
+        }
+    }
+
     function stopScanner() {
-        if (html5QrCode && html5QrCode.isScanning) {
-            html5QrCode.stop().then(() => { html5QrCode.clear(); document.getElementById('scannerModal').style.display = 'none'; })
-            .catch(err => { document.getElementById('scannerModal').style.display = 'none'; });
-        } else { document.getElementById('scannerModal').style.display = 'none'; }
+        document.getElementById('scannerModal').style.display = 'none';
+        torchOn = false;
+        if (isScannerStarting) { stopRequested = true; return; }
+        stopCameraOnly();
+    }
+
+    function retryScanner() {
+        document.getElementById('scannerRetry').style.display = 'none';
+        openCamera();
+    }
+
+    function setupScannerFeatures() {
+        const torchBtn = document.getElementById('torchBtn');
+        try {
+            const caps = html5QrCode.getRunningTrackCapabilities();
+            torchBtn.style.display = (caps && ('torch' in caps)) ? 'inline-flex' : 'none';
+        } catch (e) { torchBtn.style.display = 'none'; }
+        torchBtn.classList.remove('torch-on');
+        torchOn = false;
+
+        const switchBtn = document.getElementById('switchCamBtn');
+        switchBtn.style.display = (availableCameras && availableCameras.length > 1) ? 'inline-flex' : 'none';
+
+        const zoomWrap = document.getElementById('zoomControl');
+        try {
+            const zoomFeature = html5QrCode.getRunningTrackCameraCapabilities().zoomFeature();
+            if (zoomFeature && zoomFeature.isSupported()) {
+                const min = zoomFeature.min(), max = zoomFeature.max();
+                const slider = document.getElementById('zoomSlider');
+                slider.min = min; slider.max = max;
+                slider.step = Math.max((max - min) / 20, 0.1);
+                slider.value = zoomFeature.default();
+                zoomWrap.style.display = 'block';
+            } else { zoomWrap.style.display = 'none'; }
+        } catch (e) { zoomWrap.style.display = 'none'; }
+    }
+
+    async function toggleTorch() {
+        if (!isScannerRunning || !html5QrCode) return;
+        torchOn = !torchOn;
+        try {
+            await html5QrCode.applyVideoConstraints({ advanced: [{ torch: torchOn }] });
+            document.getElementById('torchBtn').classList.toggle('torch-on', torchOn);
+        } catch (e) {
+            torchOn = false;
+            setScannerStatus('এই ডিভাইসে টর্চ সাপোর্ট নেই', '#991b1b');
+        }
+    }
+
+    function applyZoom(value) {
+        try { html5QrCode.getRunningTrackCameraCapabilities().zoomFeature().apply(parseFloat(value)); } catch (e) {}
+    }
+
+    async function switchCamera() {
+        if (!availableCameras || availableCameras.length < 2 || isScannerStarting) return;
+        await stopCameraOnly();
+        const idx = availableCameras.findIndex(c => c.id === currentCameraId);
+        const next = availableCameras[(idx + 1 + availableCameras.length) % availableCameras.length];
+        setScannerStatus('ক্যামেরা পরিবর্তন হচ্ছে...', '');
+        openCamera(next.id);
+    }
+
+    function manualEntry() {
+        const targetId = scannerTargetId;
+        stopScanner();
+        setTimeout(() => { if (targetId) { const el = document.getElementById(targetId); if (el) el.focus(); } }, 350);
+    }
+
+    function playBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.type = 'sine'; osc.frequency.value = 1100;
+            gain.gain.setValueAtTime(0.25, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+            osc.start(); osc.stop(ctx.currentTime + 0.2);
+            setTimeout(() => { try { ctx.close(); } catch (e) {} }, 400);
+        } catch (e) {}
     }
 
     function toggleSidebar() {
@@ -789,7 +1078,7 @@
         document.getElementById(pageName + '-page').classList.add('active');
         document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
         if(element) element.classList.add('active');
-        const titles = { 'dashboard': 'ড্যাশবোর্ড', 'animals': 'পশুর তালিকা', 'add-animal': 'নতুন যোগ করুন', 'sacrificed': 'কোরবানি কৃত পশু', 'sales': 'বিক্রয় তালিকা', 'accounts': 'হিসাব-নিকাশ', 'expenses':'খরচের হিসাব', 'settings':'সেটিংস' };
+        const titles = { 'dashboard': 'ড্যাশবোর্ড', 'animals': 'পশুর তালিকা', 'add-animal': 'নতুন যোগ করুন', 'sacrificed': 'কোরবানি কৃত পশু', 'sales': 'বিক্রয় তালিকা', 'accounts': 'হিসাব-নিকাশ', 'expenses':'খরচের হিসাব', 'settings':'সেটিংস' };
         document.getElementById('pageTitle').innerText = titles[pageName] || 'ড্যাশবোর্ড';
         if(pageName === 'sacrificed') displaySacrificedCows();
         if(pageName === 'sales') displaySales();
@@ -810,8 +1099,8 @@
             <div class="stat-square border-blue"><h3>মোট পশু</h3><div class="big-num">${data.length}</div><p class="sub-text">টি উপস্থিত</p></div>
             <div class="stat-square border-green"><h3>মোট ওজন</h3><div class="big-num">${tWeight.toLocaleString('bn-BD')}</div><p class="sub-text">কেজি</p></div>
             <div class="stat-square border-purple"><h3>সম্ভাব্য মূল্য</h3><div class="big-num" style="font-size: 24px;">${tPrice.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>
-            <div class="stat-square border-orange"><h3>গড় ওজন</h3><div class="big-num">${avgW.toLocaleString('bn-BD')}</div><p class="sub-text">কেজি</p></div>
-            <div class="stat-square border-red"><h3>কোরবানি কৃত</h3><div class="big-num">${sacrificedCount}</div><p class="sub-text">টি পশুর কোরবানি হয়েছে</p></div>`;
+            <div class="stat-square border-orange"><h3>গড় ওজন</h3><div class="big-num">${avgW.toLocaleString('bn-BD')}</div><p class="sub-text">কেজি</p></div>
+            <div class="stat-square border-red"><h3>কোরবানি কৃত</h3><div class="big-num">${sacrificedCount}</div><p class="sub-text">টি পশুর কোরবানি হয়েছে</p></div>`;
             
         const breedSummary = {};
         data.forEach(cow => { if(!breedSummary[cow.type]) breedSummary[cow.type] = 0; breedSummary[cow.type]++; });
@@ -835,13 +1124,82 @@
         const filtered = sacrificedCows.filter(cow => (cow.uniqueNo + cow.type + cow.color + cow.notes + cow.weight + cow.catName + (cow.addedBy || '')).toLowerCase().includes(currentSacrificedSearchText));
         document.getElementById('noSacrificedData').style.display = filtered.length === 0 ? 'block' : 'none';
         filtered.forEach((cow, index) => {
-            tableBody.innerHTML += `<tr><td>${index + 1}</td><td><span class="unique-id">${cow.uniqueNo}</span></td><td>${cow.type}</td><td>${cow.color}</td><td><span style="background:#fee2e2; color:#991b1b; padding:3px 8px; border-radius:20px; font-weight:600; font-size:13px;">${cow.catName}</span></td><td>${cow.weight} কেজি</td><td>${cow.price.toLocaleString('bn-BD')} ৳</td><td>${cow.notes}</td><td><span style="background:#f1f5f9; color:#475569; padding:3px 8px; border-radius:20px; font-weight:600; font-size:12px;">${cow.addedBy || 'অজানা'}</span></td></tr>`;
+            tableBody.innerHTML += `<tr><td>${index + 1}</td><td><span class="unique-id">${cow.uniqueNo}</span></td><td>${cow.type}</td><td>${cow.color}</td><td><span style="background:#fee2e2; color:#991b1b; padding:3px 8px; border-radius:20px; font-weight:600; font-size:13px;">${cow.catName}</span></td><td>${cow.weight} কেজি</td><td>${cow.price.toLocaleString('bn-BD')} ৳</td><td>${cow.notes}</td><td><span style="background:#f1f5f9; color:#475569; padding:3px 8px; border-radius:20px; font-weight:600; font-size:12px;">${cow.addedBy || 'অজানা'}</span></td><td class="write-only"><button class="btn-action btn-lock" onclick="undoSacrifice(${cow.id})" title="সক্রিয় তালিকায় ফেরত আনুন">↩️</button></td></tr>`;
         });
     }
-    function searchSacrificedCows() { currentSacrificedSearchText = document.getElementById('searchSacrificedInput').value.toLowerCase(); displaySacrificedCows(); }
+    function searchSacrificedCows(autoScan) { currentSacrificedSearchText = document.getElementById('searchSacrificedInput').value.toLowerCase(); displaySacrificedCows(); renderQuickSacrifice(!!autoScan); }
+
+    // =======================================================================
+    // কোরবানি কৃত পশু পেজ — স্ক্যান/ম্যানুয়াল ইউনিক নাম্বার দিলেই সাথে সাথে তালিকায় যোগ
+    // - ক্যামেরা স্ক্যান: সক্রিয় তালিকায় পেলে সরাসরি কোরবানি কৃত তালিকায় যোগ হয় (বিপ + ভাইব্রেশন)
+    // - হাতে লিখলে: পূর্ণ নাম্বার মিললে নিশ্চিত করার কার্ড দেখায়, বাটনে ক্লিক করলে যোগ হয়
+    // - আগেই কোরবানি হলে সতর্কতা দেখায় (ডুপ্লিকেট হয় না), নাম্বার না মিললে এরর দেখায়
+    // =======================================================================
+    function renderQuickSacrifice(fromScanner) {
+        const box = document.getElementById('quickSacrificeBox');
+        if (!box) return;
+        const text = (currentSacrificedSearchText || '').trim();
+        if (!text) { box.style.display = 'none'; box.innerHTML = ''; return; }
+
+        const already = sacrificedCows.find(c => (c.uniqueNo || '').toLowerCase() === text);
+        if (already) {
+            if (fromScanner) {
+                box.style.display = 'block';
+                box.innerHTML = `<div class="quick-msg quick-info"><span>⚠️ <b>${already.uniqueNo}</b> — এই পশুর কোরবানি আগেই সম্পন্ন হয়েছে (নিচের তালিকায় দেখানো হচ্ছে)।</span></div>`;
+            } else { box.style.display = 'none'; box.innerHTML = ''; }
+            return;
+        }
+
+        const active = cows.find(c => (c.uniqueNo || '').toLowerCase() === text);
+        if (active) {
+            if (fromScanner) { quickMarkSacrificeById(active.id); return; }
+            box.style.display = 'block';
+            box.innerHTML = `<div class="quick-msg quick-warn"><span>🩸 <b>${active.uniqueNo}</b> (${active.type}, ${active.catName}, ${active.weight} কেজি) — কোরবানি এখনও সম্পন্ন হয়নি।</span><button type="button" class="btn-action btn-sacrificed" onclick="quickMarkSacrificeById(${active.id})">✅ কোরবানি সম্পন্ন করুন</button></div>`;
+            return;
+        }
+
+        if (fromScanner) {
+            box.style.display = 'block';
+            box.innerHTML = `<div class="quick-msg quick-error"><span>❌ <b>${text}</b> — এই নাম্বারে কোনো পশু পাওয়া যায়নি!</span></div>`;
+        } else { box.style.display = 'none'; box.innerHTML = ''; }
+    }
+
+    function quickMarkSacrificeById(id) {
+        const idx = cows.findIndex(c => c.id === id);
+        if (idx === -1) return;
+        const cow = cows.splice(idx, 1)[0];
+        sacrificedCows.push(cow);
+        applyFilters();
+        saveData();
+        playBeep();
+        if (navigator.vibrate) navigator.vibrate(150);
+        document.getElementById('searchSacrificedInput').value = '';
+        currentSacrificedSearchText = '';
+        displaySacrificedCows();
+        const box = document.getElementById('quickSacrificeBox');
+        box.style.display = 'block';
+        box.innerHTML = `<div class="quick-msg quick-success"><span>✅ <b>${cow.uniqueNo}</b> (${cow.type}, ${cow.catName}) — কোরবানি কৃত তালিকায় যোগ হয়েছে! নিচের তালিকায় পশুটি দেখা যাচ্ছে।</span><button type="button" class="btn-action btn-lock" onclick="clearQuickSacrificeMsg()">✖</button></div>`;
+        setTimeout(() => { const b = document.getElementById('quickSacrificeBox'); if (b && b.innerHTML.indexOf('quick-success') !== -1) { b.style.display = 'none'; b.innerHTML = ''; } }, 6000);
+    }
+
+    function clearQuickSacrificeMsg() {
+        const box = document.getElementById('quickSacrificeBox');
+        if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+    }
+
+    function undoSacrifice(id) {
+        if (!confirm('পশুটিকে কোরবানি কৃত তালিকা থেকে সরিয়ে আবার সক্রিয় পশুর তালিকায় ফেরত আনা হবে?')) return;
+        const idx = sacrificedCows.findIndex(c => c.id === id);
+        if (idx !== -1) {
+            cows.push(sacrificedCows.splice(idx, 1)[0]);
+            applyFilters();
+            saveData();
+            displaySacrificedCows();
+        }
+    }
     function markAsSacrificed(id) {
         let index = cows.findIndex(cow => cow.id === id);
-        if (index !== -1) { sacrificedCows.push(cows.splice(index, 1)[0]); applyFilters(); saveData(); alert('পশুটির কোরবানি সম্পন্ন হিসেবে চিহ্নিত করা হয়েছে।'); }
+        if (index !== -1) { sacrificedCows.push(cows.splice(index, 1)[0]); applyFilters(); saveData(); alert('পশুটির কোরবানি সম্পন্ন হিসেবে চিহ্নিত করা হয়েছে।'); }
     }
     function applyFilters() {
         let filtered = currentCategory === 'all' ? cows : cows.filter(cow => cow.category === currentCategory);
@@ -852,37 +1210,393 @@
     function handleAddCow(event) {
         event.preventDefault();
         let catVal = document.getElementById('cow_category').value;
-        let catNameMap = { 'large': 'বড়', 'medium': 'মাঝারি', 'small': 'ছোট', 'buffalo': 'মহিষ', 'camel': 'উট', 'gayal': 'গয়াল' };
+        let catNameMap = { 'large': 'বড়', 'medium': 'মাঝারি', 'small': 'ছোট', 'buffalo': 'মহিষ', 'camel': 'উট', 'gayal': 'গয়াল' };
         cows.push({ id: Date.now(), uniqueNo: document.getElementById('cow_uniqueNo').value, type: document.getElementById('cow_type').value, color: document.getElementById('cow_color').value, weight: parseInt(document.getElementById('cow_weight').value), price: parseInt(document.getElementById('cow_price').value), notes: document.getElementById('cow_notes').value, category: catVal, catName: catNameMap[catVal], addedBy: currentUser.username });
-        document.getElementById('addCowForm').reset(); displayCows(cows); saveData(); alert('নতুন পশু যুক্ত হয়েছে!'); showPage('animals', document.querySelectorAll('.menu-item')[2]);
+        document.getElementById('addCowForm').reset(); displayCows(cows); saveData(); alert('নতুন পশু যুক্ত হয়েছে!'); showPage('animals', document.querySelectorAll('.menu-item')[2]);
     }
 
     function displaySales() {
+        populateSaleSellerSelect();
+        const sellerEl = document.getElementById('sale_seller');
+        if (sellerEl && !sellerEl.value && currentUser && sellers.indexOf(currentUser.username) !== -1) sellerEl.value = currentUser.username;
         let totalProbable = sales.reduce((s, x) => s + x.probablePrice, 0);
         let totalAmount = sales.reduce((s, x) => s + x.price, 0);
         let totalPaid = sales.reduce((s, x) => s + x.paid, 0);
         let totalDue = totalAmount - totalPaid;
         document.getElementById('salesCardsGrid').innerHTML = `
             <div class="stat-square border-purple"><h3>সম্ভাব্য মূল্য</h3><div class="big-num" style="font-size:24px;">${totalProbable.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>
-            <div class="stat-square border-blue"><h3>বিক্রয় মূল্য</h3><div class="big-num" style="font-size:24px;">${totalAmount.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>
+            <div class="stat-square border-blue"><h3>বিক্রয় মূল্য</h3><div class="big-num" style="font-size:24px;">${totalAmount.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>
             <div class="stat-square border-green"><h3>জমা</h3><div class="big-num" style="font-size:24px;">${totalPaid.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>
-            <div class="stat-square border-red"><h3>বকেয়া</h3><div class="big-num" style="font-size:24px; color:#ef4444;">${totalDue.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>`;
-        let saleBody = document.getElementById('saleData'); saleBody.innerHTML = '';
-        if(sales.length === 0) { document.getElementById('noSaleData').style.display='block'; document.getElementById('saleFooter').innerHTML=''; } 
-        else {
-            document.getElementById('noSaleData').style.display='none';
-            sales.forEach((s, i) => { let due = s.price - s.paid; saleBody.innerHTML += `<tr><td>${i+1}</td><td>${s.date}</td><td><span class="unique-id">${s.cowId}</span></td><td>${s.buyer}</td><td>${s.phone||'-'}</td><td>${s.probablePrice.toLocaleString('bn-BD')} ৳</td><td>${s.price.toLocaleString('bn-BD')} ৳</td><td>${s.paid.toLocaleString('bn-BD')} ৳</td><td style="color:${due>0?'#ef4444':'#10b981'};font-weight:bold;">${due.toLocaleString('bn-BD')} ৳</td><td class="write-only"><button class="btn-action btn-delete" onclick="deleteSale(${s.id})">🗑️</button></td></tr>`; });
-            document.getElementById('saleFooter').innerHTML = `<tr><td colspan="5" style="text-align:right;">সর্বমোট:</td><td>${totalProbable.toLocaleString('bn-BD')} ৳</td><td>${totalAmount.toLocaleString('bn-BD')} ৳</td><td>${totalPaid.toLocaleString('bn-BD')} ৳</td><td style="color:#ef4444;">${totalDue.toLocaleString('bn-BD')} ৳</td><td></td></tr>`;
-        }
+            <div class="stat-square border-red"><h3>বকেয়া</h3><div class="big-num" style="font-size:24px; color:#ef4444;">${totalDue.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>`;
+        renderSalesTable();
     }
+
+    // =======================================================================
+    // বিক্রয় তালিকা — সার্চ (ক্রেতা/পশু/মোবাইল) + "শুধু বাকি" ফিল্টার
+    // উপরের কার্ডে সব বিক্রয়ের হিসাব; টেবিলের ফুটারে দেখানো সারির যোগফল
+    // =======================================================================
+    function renderSalesTable() {
+        let saleBody = document.getElementById('saleData'); saleBody.innerHTML = '';
+        let text = (currentSaleSearchText || '').trim().toLowerCase();
+        // সার্চ বারে "বাকি" লিখলে শুধু বাকি আছে এমন বিক্রয় দেখায়
+        let dueOnly = text.indexOf('বাকি') !== -1 || text === 'due';
+        let filterText = text.replace(/বাকি/g, ' ').replace(/due/g, ' ').replace(/\s+/g, ' ').trim();
+        const dateVal = document.getElementById('salesDateFilter') ? document.getElementById('salesDateFilter').value : '';
+        let visible = sales.filter(x => {
+            let due = x.price - x.paid;
+            if (dateVal && saleDateISO(x) !== dateVal) return false;
+            if (dueOnly && due <= 0) return false;
+            if (!filterText) return true;
+            let hay = ((x.cowId || '') + ' ' + (x.buyer || '') + ' ' + (x.phone || '') + ' ' + (x.address || '') + ' ' + (x.seller || '')).toLowerCase();
+            return hay.includes(filterText);
+        });
+        renderBuyerDetailsCard(visible, filterText, dueOnly);
+        renderDailySummary(dateVal, filterText);
+        if (visible.length === 0) {
+            document.getElementById('noSaleData').innerText = sales.length === 0 ? 'এখনও কোনো বিক্রয় যোগ করা হয়নি!' : 'এই সার্চ/ফিল্টারে কোনো বিক্রয় পাওয়া যায়নি!';
+            document.getElementById('noSaleData').style.display = 'block';
+            document.getElementById('saleFooter').innerHTML = '';
+            return;
+        }
+        document.getElementById('noSaleData').style.display = 'none';
+        let sumProbable = 0, sumAmount = 0, sumPaid = 0;
+        visible.forEach((s, i) => {
+            let due = s.price - s.paid;
+            sumProbable += s.probablePrice; sumAmount += s.price; sumPaid += s.paid;
+            saleBody.innerHTML += `<tr><td>${i+1}</td><td>${s.date}</td><td><span class="unique-id">${s.cowId}</span></td><td>${s.buyer}</td><td>${s.address||'-'}</td><td>${s.phone||'-'}</td><td>${s.seller||'-'}</td><td>${s.probablePrice.toLocaleString('bn-BD')} ৳</td><td>${s.price.toLocaleString('bn-BD')} ৳</td><td>${s.paid.toLocaleString('bn-BD')} ৳</td><td style="color:${due>0?'#ef4444':'#10b981'};font-weight:bold;">${due.toLocaleString('bn-BD')} ৳</td><td class="write-only"><button class="btn-action btn-receipt" onclick="printReceipt(${s.id})" title="রসিদ প্রিন্ট করুন">🧾</button><button class="btn-action btn-whatsapp" onclick="sendReceiptWhatsApp(${s.id})" title="WhatsApp-এ রসিদ পাঠান">📱</button><button class="btn-action btn-sacrificed" onclick="openDueModal(${s.id})" title="জমা আপডেট করুন">💰</button><button class="btn-action btn-delete" onclick="deleteSale(${s.id})">🗑️</button></td></tr>`;
+        });
+        let sumDue = sumAmount - sumPaid;
+        document.getElementById('saleFooter').innerHTML = `<tr><td colspan="7" style="text-align:right;">দেখানো বিক্রয়ের সর্বমোট:</td><td>${sumProbable.toLocaleString('bn-BD')} ৳</td><td>${sumAmount.toLocaleString('bn-BD')} ৳</td><td>${sumPaid.toLocaleString('bn-BD')} ৳</td><td style="color:#ef4444;">${sumDue.toLocaleString('bn-BD')} ৳</td><td></td></tr>`;
+    }
+
+    // ---------- ক্রেতার সম্পূর্ণ তথ্য কার্ড — মোবাইল/নাম দিয়ে সার্চ করলেই দেখা যায় ----------
+    function renderBuyerDetailsCard(visible, filterText, dueOnly) {
+        const card = document.getElementById('buyerDetailsCard');
+        if (!card) return;
+        if (!filterText || dueOnly) { card.style.display = 'none'; card.innerHTML = ''; return; }
+        const groups = {};
+        visible.forEach(x => {
+            const key = ((x.buyer || '-') + '|' + (x.phone || '-'));
+            if (!groups[key]) groups[key] = { buyer: x.buyer || '-', phone: x.phone || '-', address: '', count: 0, amount: 0, paid: 0 };
+            if (!groups[key].address && x.address) groups[key].address = x.address;
+            groups[key].count++; groups[key].amount += (x.price || 0); groups[key].paid += (x.paid || 0);
+        });
+        const list = Object.values(groups).slice(0, 5);
+        if (!list.length) { card.style.display = 'none'; card.innerHTML = ''; return; }
+        card.style.display = 'block';
+        card.innerHTML = list.map(g => {
+            const due = g.amount - g.paid;
+            return `<div class="quick-msg quick-info" style="margin-bottom:8px;"><span>👤 <b>${g.buyer}</b>${g.phone && g.phone !== '-' ? ' | 📱 ' + g.phone : ''}${g.address ? ' | 📍 ' + g.address : ''} &nbsp;|&nbsp; কেনা পশু: <b>${g.count}</b> টি | বিক্রয় মূল্য: <b>${g.amount.toLocaleString('bn-BD')} ৳</b> | জমা: <b>${g.paid.toLocaleString('bn-BD')} ৳</b> | বাকি: <b style="color:${due>0?'#ef4444':'#10b981'};">${due.toLocaleString('bn-BD')} ৳</b></span></div>`;
+        }).join('');
+    }
+
+    function searchSales() { currentSaleSearchText = document.getElementById('searchSalesInput').value.toLowerCase(); renderSalesTable(); }
+
     function handleAddSale(event) {
         event.preventDefault();
-        let cowId = document.getElementById('sale_cow').value;
-        let cowData = cows.find(c => c.uniqueNo === cowId) || sacrificedCows.find(c => c.uniqueNo === cowId);
-        sales.push({ id: Date.now(), date: new Date().toLocaleDateString('bn-BD'), cowId: cowId, buyer: document.getElementById('sale_buyer').value, phone: document.getElementById('sale_phone').value, probablePrice: cowData ? cowData.price : 0, price: parseInt(document.getElementById('sale_price').value), paid: parseInt(document.getElementById('sale_paid').value) });
-        document.getElementById('addSaleForm').reset(); displaySales(); saveData(); alert('বিক্রয় যুক্ত হয়েছে!');
+        let cowId = document.getElementById('sale_cow').value.trim();
+        let key = cowId.toLowerCase();
+        let buyerVal = document.getElementById('sale_buyer').value;
+        let phoneVal = document.getElementById('sale_phone').value;
+        let addressVal = document.getElementById('sale_address').value;
+        let sellerVal = document.getElementById('sale_seller').value;
+        let priceVal = parseInt(document.getElementById('sale_price').value);
+        let paidVal = parseInt(document.getElementById('sale_paid').value);
+        let cowData = cows.find(c => (c.uniqueNo || '').toLowerCase() === key) || sacrificedCows.find(c => (c.uniqueNo || '').toLowerCase() === key);
+        if (!cowData) { alert('এই নাম্বারে কোনো পশু পাওয়া যায়নি! বারকোড বা ইউনিক নাম্বার চেক করুন।'); return; }
+        sales.push({ id: Date.now(), date: new Date().toLocaleDateString('bn-BD'), dateISO: todayISO(), cowId: cowId, buyer: buyerVal, phone: phoneVal, address: addressVal, seller: sellerVal, probablePrice: cowData.price, price: priceVal, paid: paidVal });
+        document.getElementById('sale_cow').value = '';
+        document.getElementById('sale_price').value = '';
+        document.getElementById('sale_paid').value = '';
+        hideSaleLookup();
+        displaySales(); saveData();
+        showSaleToast('✅ বিক্রয় যোগ হয়েছে — ' + buyerVal + ', ' + priceVal.toLocaleString('bn-BD') + ' ৳ (বিক্রয়কারী: ' + sellerVal + ')' + (paidVal < priceVal ? ' — বাকি: ' + (priceVal - paidVal).toLocaleString('bn-BD') + ' ৳' : ''));
+        document.getElementById('sale_cow').focus();
     }
+
+    function lookupSaleAnimal() {
+        const box = document.getElementById('saleAnimalLookup');
+        if (!box) return;
+        const text = (document.getElementById('sale_cow').value || '').trim().toLowerCase();
+        if (!text) { hideSaleLookup(); return; }
+        const cow = cows.find(c => (c.uniqueNo || '').toLowerCase() === text) || sacrificedCows.find(c => (c.uniqueNo || '').toLowerCase() === text);
+        if (!cow) {
+            box.style.display = 'block';
+            box.innerHTML = `<div class="quick-msg quick-error"><span>❌ <b>${text}</b> — এই নাম্বারে কোনো পশু পাওয়া যায়নি!</span></div>`;
+            return;
+        }
+        const prevSales = sales.filter(x => (x.cowId || '').toLowerCase() === text);
+        const isSacrificed = sacrificedCows.some(c => (c.uniqueNo || '').toLowerCase() === text);
+        document.getElementById('sale_price').value = cow.price;
+        box.style.display = 'block';
+        let extra = (isSacrificed ? ' 🩸 কোরবানি কৃত' : '') + (prevSales.length ? ' ⚠️ আগে ' + prevSales.length + ' টি বিক্রয় রেকর্ড আছে' : '');
+        box.innerHTML = `<div class="quick-msg ${prevSales.length ? 'quick-warn' : 'quick-info'}"><span>🐄 <b>${cow.uniqueNo}</b> — ${cow.type}, ${cow.catName}, ${cow.weight} কেজি, সম্ভাব্য মূল্য: <b>${cow.price.toLocaleString('bn-BD')} ৳</b>${extra}</span></div>`;
+    }
+
+    function hideSaleLookup() { const box = document.getElementById('saleAnimalLookup'); if (box) { box.style.display = 'none'; box.innerHTML = ''; } }
+
+    function showSaleToast(text) {
+        const box = document.getElementById('saleAnimalLookup');
+        if (!box) return;
+        box.style.display = 'block';
+        box.innerHTML = `<div class="quick-msg quick-success"><span>${text}</span></div>`;
+        setTimeout(() => { const b = document.getElementById('saleAnimalLookup'); if (b && b.innerHTML.indexOf('quick-success') !== -1) { b.style.display = 'none'; b.innerHTML = ''; } }, 4000);
+    }
+
+    function fillFullPaid() { const p = document.getElementById('sale_price').value; if (p) document.getElementById('sale_paid').value = p; }
+
+    // ---------- বিক্রয়কারী ড্রপডাউন — সেটিংস > এডমিন টুলস থেকে ব্যবস্থাপনা ----------
+    function populateSaleSellerSelect() {
+        const sel = document.getElementById('sale_seller');
+        if (!sel) return;
+        const cur = sel.value;
+        const opts = sellers.map(n => `<option value="${String(n).replace(/"/g, '&quot;')}">${String(n).replace(/</g, '&lt;').replace(/"/g, '&quot;')}</option>`).join('');
+        sel.innerHTML = '<option value="">-- বিক্রয়কারী নির্বাচন করুন --</option>' + opts;
+        if (cur && sellers.indexOf(cur) !== -1) sel.value = cur;
+    }
+
+    function renderSellers() {
+        const container = document.getElementById('sellerListContainer');
+        if (!container) return;
+        if (!sellers.length) { container.innerHTML = '<div class="no-data" style="padding:12px;">এখনও কোনো বিক্রয়কারী যোগ করা হয়নি। উপরের বক্স থেকে যোগ করুন।</div>'; return; }
+        container.innerHTML = sellers.map((n, i) => `<div class="user-list-item"><div><strong>${String(n).replace(/</g, '&lt;')}</strong></div><div style="display:flex; align-items:center; gap:10px;"><button class="btn-action btn-delete" onclick="deleteSeller(${i})">🗑️</button></div></div>`).join('');
+    }
+
+    function addSeller(event) {
+        event.preventDefault();
+        const name = document.getElementById('new_seller_name').value.trim();
+        if (!name) return;
+        if (sellers.indexOf(name) !== -1) { alert('এই বিক্রয়কারী আগেই তালিকায় আছে!'); return; }
+        sellers.push(name);
+        document.getElementById('new_seller_name').value = '';
+        renderSellers(); populateSaleSellerSelect(); saveData();
+        alert('নতুন বিক্রয়কারী যোগ হয়েছে!');
+    }
+
+    function deleteSeller(idx) {
+        const name = sellers[idx];
+        if (name === undefined) return;
+        if (!confirm('"' + name + '" কে বিক্রয়কারী তালিকা থেকে বাদ দিতে চান? (আগের বিক্রয় রেকর্ড অপরিবর্তিত থাকবে)')) return;
+        sellers = sellers.filter(s => s !== name);
+        renderSellers(); populateSaleSellerSelect(); saveData();
+    }
+
     function deleteSale(id) { sales = sales.filter(s => s.id !== id); displaySales(); saveData(); }
+
+    // ---------- জমা (বকেয়া) আপডেট মডাল ----------
+    function openDueModal(id) {
+        const s = sales.find(x => x.id === id);
+        if (!s) return;
+        dueSaleId = id;
+        const due = s.price - s.paid;
+        document.getElementById('dueModalInfo').innerHTML = `<b>${s.cowId}</b> — ${s.buyer} (বিক্রয়কারী: ${s.seller || '-'})<br>বিক্রয় মূল্য: <b>${s.price.toLocaleString('bn-BD')} ৳</b> | জমা: <b>${s.paid.toLocaleString('bn-BD')} ৳</b><br>বর্তমান বাকি: <b style="color:${due>0?'#ef4444':'#10b981'};">${due.toLocaleString('bn-BD')} ৳</b>`;
+        document.getElementById('due_amount').value = '';
+        document.getElementById('dueModal').style.display = 'flex';
+        setTimeout(() => { const el = document.getElementById('due_amount'); if (el) el.focus(); }, 100);
+    }
+
+    function closeDueModal() {
+        document.getElementById('dueModal').style.display = 'none';
+        document.getElementById('due_amount').value = '';
+        dueSaleId = null;
+    }
+
+    function saveDuePayment() {
+        const s = sales.find(x => x.id === dueSaleId);
+        if (!s) { closeDueModal(); return; }
+        let amount = parseInt(document.getElementById('due_amount').value);
+        if (!amount || amount <= 0) { alert('সঠিক পরিমাণ (টাকা) লিখুন!'); return; }
+        let due = s.price - s.paid;
+        if (amount > due) amount = due;
+        s.paid += amount;
+        saveData();
+        closeDueModal();
+        displaySales();
+    }
+
+    function handleDueModalKey(event) { if (event.key === 'Enter') saveDuePayment(); }
+
+    // =======================================================================
+    // ফিচার ১-৪: রসিদ প্রিন্ট, WhatsApp রসিদ/রিমাইন্ডার, দৈনিক হিসাব, এক্সেল এক্সপোর্ট
+    // =======================================================================
+    function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+    function bnToEn(str) { return String(str).replace(/[০-৯]/g, d => String('০১২৩৪৫৬৭৮৯'.indexOf(d))); }
+
+    // পুরনো রেকর্ডের বাংলা তারিখ (দিন/মাস/বছর) থেকে ISO (yyyy-mm-dd) বের করা
+    function saleDateISO(s) {
+        if (s.dateISO) return s.dateISO;
+        if (!s.date) return '';
+        const t = bnToEn(s.date).trim();
+        const m = t.match(/(\d{1,4})[\/\-\.\s]+(\d{1,2})[\/\-\.\s]+(\d{2,4})/);
+        if (!m) return '';
+        let y = m[3]; if (y.length === 2) y = '20' + y;
+        return y + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+    }
+
+    function setSalesDateToday() { const el = document.getElementById('salesDateFilter'); if (el) { el.value = todayISO(); renderSalesTable(); } }
+    function clearSalesDate() { const el = document.getElementById('salesDateFilter'); if (el) { el.value = ''; renderSalesTable(); } }
+
+    // ---------- দৈনিক হিসাব কার্ড ----------
+    function renderDailySummary(dateVal, filterText) {
+        const card = document.getElementById('dailySummaryCard');
+        if (!card) return;
+        if (!dateVal) { card.style.display = 'none'; card.innerHTML = ''; return; }
+        const daySales = sales.filter(x => saleDateISO(x) === dateVal);
+        const amount = daySales.reduce((a, x) => a + (x.price || 0), 0);
+        const paid = daySales.reduce((a, x) => a + (x.paid || 0), 0);
+        const due = amount - paid;
+        let label = dateVal;
+        try { label = new Date(dateVal + 'T00:00:00').toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+        card.style.display = 'block';
+        card.innerHTML = `<div class="quick-msg ${daySales.length ? 'quick-success' : 'quick-warn'}"><span>📅 <b>${label}</b> — বিক্রয়: <b>${daySales.length}</b> টি | বিক্রয় মূল্য: <b>${amount.toLocaleString('bn-BD')} ৳</b> | জমা: <b>${paid.toLocaleString('bn-BD')} ৳</b> | বাকি: <b style="color:${due>0?'#ef4444':'#10b981'};">${due.toLocaleString('bn-BD')} ৳</b></span></div>`;
+    }
+
+    // ---------- ফিচার ১: রসিদ প্রিন্ট ----------
+    function printReceipt(id) {
+        const s = sales.find(x => x.id === id); if (!s) return;
+        const due = s.price - s.paid;
+        const w = window.open('', '_blank', 'width=440,height=680');
+        if (!w) { alert('প্রিন্ট উইন্ডো খোলা যায়নি! ব্রাউজারের পপ-আপ ব্লক চেক করুন।'); return; }
+        w.document.write('<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>রসিদ — ' + s.cowId + '</title><style>body{font-family:sans-serif;max-width:360px;margin:0 auto;padding:16px;color:#111;} h2{text-align:center;margin:0 0 2px;} .sub{text-align:center;font-size:12px;color:#555;margin-bottom:12px;} hr{border:none;border-top:1px dashed #999;margin:10px 0;} table{width:100%;font-size:14px;border-collapse:collapse;} td{padding:4px 0;} .r{text-align:right;} .total{font-size:18px;font-weight:bold;} .due{color:#c0392b;font-weight:bold;} .thanks{text-align:center;margin-top:14px;font-size:13px;} .sig{margin-top:36px;display:flex;justify-content:space-between;font-size:12px;color:#555;}</style></head><body>'
+            + '<h2>🐄 কোরবানি পশু ব্যবস্থাপনা</h2><div class="sub">বিক্রয় রসিদ</div><hr>'
+            + '<table>'
+            + '<tr><td>তারিখ</td><td class="r">' + s.date + '</td></tr>'
+            + '<tr><td>রসিদ নং</td><td class="r">' + s.id + '</td></tr>'
+            + '<tr><td>ক্রেতা</td><td class="r"><b>' + (s.buyer || '-') + '</b></td></tr>'
+            + (s.phone ? '<tr><td>মোবাইল</td><td class="r">' + s.phone + '</td></tr>' : '')
+            + (s.address ? '<tr><td>ঠিকানা</td><td class="r">' + s.address + '</td></tr>' : '')
+            + '<tr><td>পশু</td><td class="r">' + s.cowId + '</td></tr>'
+            + '</table><hr>'
+            + '<table>'
+            + (s.probablePrice ? '<tr><td>সম্ভাব্য মূল্য</td><td class="r">' + s.probablePrice.toLocaleString('bn-BD') + ' ৳</td></tr>' : '')
+            + '<tr><td class="total">বিক্রয় মূল্য</td><td class="r total">' + s.price.toLocaleString('bn-BD') + ' ৳</td></tr>'
+            + '<tr><td>জমা</td><td class="r">' + s.paid.toLocaleString('bn-BD') + ' ৳</td></tr>'
+            + '<tr><td>বাকি</td><td class="r due">' + due.toLocaleString('bn-BD') + ' ৳</td></tr>'
+            + '</table><hr>'
+            + (s.seller ? '<div style="font-size:13px;">বিক্রয়কারী: <b>' + s.seller + '</b></div>' : '')
+            + '<div class="thanks">ক্রয়ের জন্য ধন্যবাদ! 🙏</div>'
+            + '<div class="sig"><span>ক্রেতার স্বাক্ষর</span><span>বিক্রেতার স্বাক্ষর</span></div>'
+            + '</body></html>');
+        w.document.close();
+        w.focus();
+        setTimeout(() => { try { w.print(); } catch (e) {} }, 400);
+    }
+
+    // ---------- ফিচার ২: WhatsApp রসিদ ----------
+    function buildReceiptText(s) {
+        const due = s.price - s.paid;
+        let t = '*🐄 কোরবানি পশু ব্যবস্থাপনা — বিল/রসিদ*\n';
+        t += 'তারিখ: ' + s.date + ' | রসিদ নং: ' + s.id + '\n';
+        t += '--------------------------\n';
+        t += 'ক্রেতা: ' + (s.buyer || '-') + '\n';
+        if (s.phone) t += 'মোবাইল: ' + s.phone + '\n';
+        if (s.address) t += 'ঠিকানা: ' + s.address + '\n';
+        t += 'পশু: ' + s.cowId + '\n';
+        t += '--------------------------\n';
+        t += 'বিক্রয় মূল্য: ' + s.price.toLocaleString('bn-BD') + ' টাকা\n';
+        t += 'জমা: ' + s.paid.toLocaleString('bn-BD') + ' টাকা\n';
+        t += 'বাকি: ' + due.toLocaleString('bn-BD') + ' টাকা\n';
+        t += '--------------------------\n';
+        if (s.seller) t += 'বিক্রয়কারী: ' + s.seller + '\n';
+        t += 'ক্রয়ের জন্য ধন্যবাদ! 🙏';
+        return t;
+    }
+
+    function waPhone(p) {
+        let d = String(p || '').replace(/\D/g, '');
+        if (d.length === 11 && d.charAt(0) === '0') d = '880' + d.slice(1);
+        if (d.length === 10) d = '880' + d;
+        return d;
+    }
+
+    function sendReceiptWhatsApp(id) {
+        const s = sales.find(x => x.id === id); if (!s) return;
+        const ph = waPhone(s.phone);
+        if (!ph) { alert('এই বিক্রয়ে ক্রেতার মোবাইল নম্বর নেই! আগে মোবাইল নম্বর যোগ করুন।'); return; }
+        window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(buildReceiptText(s)), '_blank');
+    }
+
+    // ---------- ফিচার ২: বাকির রিমাইন্ডার ----------
+    let dueReminderGroups = [];
+
+    function openDueReminders() {
+        const groups = {};
+        sales.forEach(x => {
+            const due = x.price - x.paid; if (due <= 0) return;
+            const key = ((x.buyer || '-') + '|' + (x.phone || '-'));
+            if (!groups[key]) groups[key] = { buyer: x.buyer || '-', phone: x.phone || '-', count: 0, amount: 0, paid: 0 };
+            groups[key].count++; groups[key].amount += (x.price || 0); groups[key].paid += (x.paid || 0);
+        });
+        dueReminderGroups = Object.values(groups);
+        const container = document.getElementById('dueReminderList');
+        if (!container) return;
+        if (!dueReminderGroups.length) {
+            container.innerHTML = '<div class="no-data" style="padding:20px;">🎉 কোনো বাকি নেই — সব পরিশোধ হয়েছে!</div>';
+        } else {
+            container.innerHTML = dueReminderGroups.map((g, i) => {
+                const due = g.amount - g.paid;
+                const btn = (g.phone && g.phone !== '-') ? `<button class="btn-action btn-whatsapp" onclick="sendDueReminder(${i})" title="WhatsApp রিমাইন্ডার পাঠান">📱</button>` : '<span style="font-size:12px; color:#94a3b8;">মোবাইল নেই</span>';
+                return `<div class="user-list-item"><div><strong>${g.buyer}</strong>${g.phone && g.phone !== '-' ? ' <span style="color:#64748b; font-size:13px;">📱 ' + g.phone + '</span>' : ''}<br><span style="font-size:13px; color:#475569;">${g.count} টি বিক্রয় | বাকি: <b style="color:#ef4444;">${due.toLocaleString('bn-BD')} ৳</b></span></div><div>${btn}</div></div>`;
+            }).join('');
+        }
+        document.getElementById('dueReminderModal').style.display = 'flex';
+    }
+
+    function closeDueReminders() { document.getElementById('dueReminderModal').style.display = 'none'; }
+
+    function sendDueReminder(i) {
+        const g = dueReminderGroups[i]; if (!g) return;
+        const ph = waPhone(g.phone);
+        if (!ph) { alert('এই ক্রেতার মোবাইল নম্বর নেই!'); return; }
+        const due = g.amount - g.paid;
+        const msg = '*আসসালামু আলাইকুম ' + g.buyer + '*\n\nআপনার কোরবানির পশুর বিক্রয়ে বাকি টাকা *' + due.toLocaleString('bn-BD') + ' টাকা*। অনুগ্রহ করে পরিশোধ করুন।\n\nধন্যবাদ! 🙏';
+        window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function copyAllDueReminders() {
+        if (!dueReminderGroups.length) { alert('কোনো বাকি নেই!'); return; }
+        const texts = dueReminderGroups.map(g => { const due = g.amount - g.paid; return g.buyer + (g.phone && g.phone !== '-' ? ' (' + g.phone + ')' : '') + ' — বাকি: ' + due.toLocaleString('bn-BD') + ' ৳'; });
+        const all = '📋 বাকির তালিকা (' + todayISO() + ')\n\n' + texts.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(all).then(() => alert('বাকির তালিকা কপি হয়েছে! যেকোনো জায়গায় পেস্ট করুন।')).catch(() => fallbackCopy(all)); }
+        else fallbackCopy(all);
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); alert('কপি হয়েছে!'); } catch (e) { alert('কপি করা যায়নি।'); }
+        document.body.removeChild(ta);
+    }
+
+    // ---------- ফিচার ৪: এক্সেল (CSV) এক্সপোর্ট ----------
+    function csvEscape(v) { const t = String(v === undefined || v === null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+
+    function downloadCSV(filename, rows) {
+        const csv = '\ufeff' + rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+
+    function exportSalesCSV() {
+        const rows = [['ক্রমিক', 'তারিখ', 'পশু', 'ক্রেতা', 'ঠিকানা', 'মোবাইল', 'বিক্রয়কারী', 'সম্ভাব্য মূল্য', 'বিক্রয় মূল্য', 'জমা', 'বাকি']];
+        sales.forEach((s, i) => rows.push([i + 1, s.date, s.cowId, s.buyer || '', s.address || '', s.phone || '', s.seller || '', s.probablePrice || 0, s.price || 0, s.paid || 0, (s.price || 0) - (s.paid || 0)]));
+        downloadCSV('bikroy-talika-' + todayISO() + '.csv', rows);
+    }
+
+    function exportCowsCSV() {
+        const rows = [['ক্রমিক', 'ইউনিক নাম্বার', 'ধরন', 'রং', 'ওজন (কেজি)', 'সম্ভাব্য মূল্য', 'ক্যাটাগরি', 'যুক্ত করেছেন', 'নোট']];
+        cows.forEach((c, i) => rows.push([i + 1, c.uniqueNo, c.type, c.color || '', c.weight || 0, c.price || 0, c.catName || c.category || '', c.addedBy || '', c.notes || '']));
+        downloadCSV('poshu-talika-' + todayISO() + '.csv', rows);
+    }
+
+    function exportExpensesCSV() {
+        const rows = [['ক্রমিক', 'তারিখ', 'ধরন', 'বিবরণ', 'পরিমাণ']];
+        expenses.forEach((e, i) => rows.push([i + 1, e.date, e.type || '', e.desc || '', e.amount || 0]));
+        downloadCSV('khoroch-' + todayISO() + '.csv', rows);
+    }
 
     function displayExpenses() {
         let totalExp = expenses.reduce((s, x) => s + x.amount, 0);
@@ -904,7 +1618,7 @@
     function handleAddExpense(event) {
         event.preventDefault();
         expenses.push({ id: Date.now(), date: new Date().toLocaleDateString('bn-BD'), type: document.getElementById('exp_type').value, amount: parseInt(document.getElementById('exp_amount').value), desc: document.getElementById('exp_desc').value });
-        document.getElementById('addExpenseForm').reset(); displayExpenses(); saveData(); alert('নতুন খরচ যুক্ত হয়েছে!');
+        document.getElementById('addExpenseForm').reset(); displayExpenses(); saveData(); alert('নতুন খরচ যুক্ত হয়েছে!');
     }
 
     function deleteExpense(id) { expenses = expenses.filter(e => e.id !== id); displayExpenses(); saveData(); }
@@ -918,7 +1632,7 @@
 
         document.getElementById('accountsCardsGrid').innerHTML = `
             <div class="stat-square border-purple"><h3>মোট সম্পদ মূল্য</h3><div class="big-num" style="font-size:24px;">${(curr+sacr).toLocaleString('bn-BD')}</div><p class="sub-text">সকল পশুর</p></div>
-            <div class="stat-square border-blue"><h3>মোট বিক্রয়</h3><div class="big-num" style="font-size:24px;">${totalSaleAmount.toLocaleString('bn-BD')}</div><p class="sub-text">বিক্রি হওয়া পশুর</p></div>
+            <div class="stat-square border-blue"><h3>মোট বিক্রয়</h3><div class="big-num" style="font-size:24px;">${totalSaleAmount.toLocaleString('bn-BD')}</div><p class="sub-text">বিক্রি হওয়া পশুর</p></div>
             <div class="stat-square border-red"><h3>মোট খরচ</h3><div class="big-num" style="font-size:24px; color:#ef4444;">${totalExpenses.toLocaleString('bn-BD')}</div><p class="sub-text">সকল খরচের</p></div>
             <div class="stat-square border-green"><h3>নিট লাভ/ক্ষতি</h3><div class="big-num" style="font-size:24px; color:${netProfit >= 0 ? '#10b981' : '#ef4444'};">${netProfit.toLocaleString('bn-BD')}</div><p class="sub-text">টাকা</p></div>`;
     }
@@ -935,7 +1649,7 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        alert('ব্যাকআপ সফলভাবে ডাউনলোড হয়েছে!');
+        alert('ব্যাকআপ সফলভাবে ডাউনলোড হয়েছে!');
     }
 
     function restoreData(event) {
@@ -947,7 +1661,7 @@
                 const data = JSON.parse(e.target.result);
                 if (confirm('আপনি কি নিশ্চিত? বর্তমান ডাটা মুছে ব্যাকআপ ফাইলের ডাটা বসানো হবে।')) {
                     localStorage.setItem('qurbaniAppData', JSON.stringify(data));
-                    alert('রিস্টোর সফল হয়েছে! অ্যাপ রিলোড হচ্ছে...');
+                    alert('রিস্টোর সফল হয়েছে! অ্যাপ রিলোড হচ্ছে...');
                     location.reload();
                 }
             } catch (err) {
@@ -959,10 +1673,10 @@
     }
 
     function resetAppData() {
-        if (confirm('⚠️ সতর্কীকরণ! সকল ডাটা (পশু, বিক্রয়, খরচ, ইউজার) স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?')) {
+        if (confirm('⚠️ সতর্কীকরণ! সকল ডাটা (পশু, বিক্রয়, খরচ, ইউজার) স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?')) {
             if (confirm('আবার নিশ্চিত করুন: সম্পূর্ণ অ্যাপের ডাটা রিসেট করতে চান?')) {
                 localStorage.removeItem('qurbaniAppData');
-                alert('অ্যাপ সফলভাবে রিসেট হয়েছে! অ্যাপ রিলোড হচ্ছে...');
+                alert('অ্যাপ সফলভাবে রিসেট হয়েছে! অ্যাপ রিলোড হচ্ছে...');
                 location.reload();
             }
         }
